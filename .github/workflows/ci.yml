@@ -1,20 +1,17 @@
-on:
-  push:
-    branches: [master]
-  pull_request:
+on: push
 name: CI
 jobs:
   flatpak:
     name: "Flatpak"
-    runs-on: ubuntu-20.04
+    runs-on: puzl-ubuntu-latest
     container:
       image: bilelmoussaoui/flatpak-github-actions:gnome-nightly
       options: --privileged
     steps:
-    - uses: actions/checkout@v2
-    - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
-      with:
-        bundle: "share-preview-devel.flatpak"
-        manifest-path: "build-aux/com.rafaelmardojai.SharePreview.Devel.json"
-        run-tests: "true"
-        cache-key: flatpak-builder-${{ github.sha }}
+      - uses: actions/checkout@v2
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          bundle: "share-preview-devel.flatpak"
+          manifest-path: "build-aux/com.rafaelmardojai.SharePreview.Devel.json"
+          run-tests: "true"
+          cache-key: flatpak-builder-${{ github.sha }}
